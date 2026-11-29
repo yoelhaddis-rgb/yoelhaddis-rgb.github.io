@@ -90,3 +90,49 @@ footer{padding-block:40px 56px; border-top:1px solid var(--border); margin-top:2
 footer p{font-size:12.5px; color:var(--muted)}
 footer .links{display:flex; gap:16px; font-size:13px; font-weight:600; margin-top:8px}
 footer .links a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--border-strong)}
+
+/* ---- additions 2026-11: project cards with numbers + case-study pages ---- */
+.proj-card .kpi{font-family:"Archivo",sans-serif; font-weight:800; font-size:26px; color:var(--accent); margin:4px 0 2px}
+.proj-card .kpi small{font-family:"Source Sans 3",sans-serif; font-weight:500; font-size:13.5px; color:var(--muted); margin-left:6px}
+.proj-links{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:14px; font-weight:600; margin-top:12px}
+.proj-links a{color:var(--accent2); text-decoration:none; border-bottom:1px solid var(--accent2-soft)}
+.proj-links a:hover{border-bottom-color:var(--accent2)}
+.proj-links .soon{color:var(--muted); font-weight:500}
+.now-card{border:1px solid var(--border); border-left:3px solid var(--accent2); border-radius:10px; padding:16px 20px; background:var(--surface)}
+.now-card h3{font-size:16px; margin-bottom:4px}
+.now-card p{margin:0; font-size:14.5px; color:var(--muted)}
+
+.cs-hero{padding-block:48px 8px}
+.cs-hero .sub{color:var(--muted); font-size:17px; max-width:60ch; margin-top:14px}
+.cs-toc{display:flex; flex-wrap:wrap; gap:6px; margin-top:22px}
+.cs-toc a{font-family:"IBM Plex Mono",monospace; font-size:12px; text-decoration:none; color:var(--muted); border:1px solid var(--border-strong); border-radius:99px; padding:4px 11px}
+.cs-toc a:hover{color:var(--ink)}
+.cs section{border-top:1px solid var(--border); scroll-margin-top:16px}
+.cs section p, .cs section li{max-width:68ch}
+.cs .num-label{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--accent); margin-bottom:6px}
+.steps{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; counter-reset:st}
+.steps li{position:relative; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 14px 16px; font-size:14px; color:var(--muted); counter-increment:st}
+.steps li b{display:block; color:var(--ink); font-size:14.5px; margin-bottom:4px}
+.steps li b::before{content:counter(st) " · "; color:var(--accent)}
+.steps li .who{display:inline-block; margin-top:8px; font-family:"IBM Plex Mono",monospace; font-size:11px; border-radius:99px; padding:2px 8px; background:var(--accent2-soft); color:var(--accent2)}
+.steps li .who.model{background:var(--accent-soft); color:var(--accent)}
+@media (max-width:760px){ .steps{grid-template-columns:1fr} }
+.table-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:10px; background:var(--surface)}
+table.dec{border-collapse:collapse; width:100%; font-size:14px}
+table.dec th, table.dec td{text-align:left; vertical-align:top; padding:10px 14px; border-bottom:1px solid var(--border)}
+table.dec tr:last-child td{border-bottom:none}
+table.dec th{font-family:"IBM Plex Mono",monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600}
+table.dec td:first-child{font-weight:600; color:var(--ink); min-width:9em}
+table.dec td{color:var(--muted)}
+table.dec td.hl{color:var(--ink); font-weight:700}
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:18px}
+@media (max-width:760px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.stat{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px}
+.stat .v{font-family:"Archivo",sans-serif; font-weight:800; font-size:clamp(20px,3vw,26px); color:var(--accent)}
+.stat .l{font-size:13px; color:var(--muted); margin-top:2px}
+figure.shot{margin:18px 0 0}
+figure.shot img{display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; background:var(--surface)}
+figure.shot figcaption{font-size:12.5px; color:var(--muted); margin-top:8px}
+.callout{background:var(--accent-soft); border-radius:10px; padding:14px 18px; margin-top:16px; font-size:15px}
+.callout b{color:var(--ink)}
+.cs-next{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-block:28px}

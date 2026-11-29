@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekmenu — Yoël Haddis</title>
+<meta name="description" content="Case study: een receptadviseur waarin het LLM de vraag leest en code elke harde eis bewaakt. Geëvalueerd met doelen die vooraf vastlagen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Yoël Haddis</a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="projecten.html" class="active">Projecten</a>
+      <a href="cv.html">CV</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap cs">
+
+  <div class="cs-hero">
+    <span class="eyebrow">Case study · LLM + retrieval</span>
+    <h1 class="headline">Het model leest, de code beslist</h1>
+    <p class="sub">Weekmenu berekent het goedkoopste Albert Heijn-mandje met hele verpakkingen, en heeft een receptadviseur: je typt “iets snels zonder ui, vegetarisch” en krijgt recepten die gegarandeerd aan je harde eisen voldoen.</p>
+    <div class="cs-toc">
+      <a href="#probleem">Probleem</a><a href="#aanpak">Aanpak</a><a href="#keuzes">Keuzes</a><a href="#resultaat">Resultaat</a><a href="#grenzen">Grenzen</a><a href="#geleerd">Geleerd</a>
+    </div>
+  </div>
+
+  <section id="probleem">
+    <div class="num-label">01 · Probleem</div>
+    <h2 class="section-title">Een taalmodel dat “zonder ui” leest, mag zich niet vergissen</h2>
+    <p>Mensen stellen vage vragen, en daar is een taalmodel goed in. Maar dieet en uitsluitingen zijn ja of nee: één recept met ui bij “zonder ui” is een fout, geen kleine afwijking. Daarnaast verzint een model graag details. De vraag was: <b>hoe gebruik je een LLM voor taal, zonder dat het de harde eisen kan breken?</b></p>
+    <p>Het andere deel van de app, de prijsrekenaar, gebruikt bewust geen AI: 56 recepten en 139 AH-producten, en code die de goedkoopste combinatie hele verpakkingen zoekt. Waar een vast antwoord bestaat, gebruik ik gewone code.</p>
+  </section>
+
+  <section id="aanpak">
+    <div class="num-label">02 · Aanpak</div>
+    <h2 class="section-title">LLM query understanding + BM25 retrieval + grounded, code-checked generation</h2>
+    <ol class="steps">
+      <li><b>Vaste lezer</b>Regels lezen de vraag. Is hij duidelijk, dan is er geen model nodig.<span class="who">code</span></li>
+      <li><b>Model leest</b>Bij twijfel zet Claude Haiku de zin om in velden (JSON).<span class="who model">model</span></li>
+      <li><b>Code checkt</b>Ontkenningen, dieetwoorden en tijd opnieuw lezen. De strengste lezing wint.<span class="who">code</span></li>
+      <li><b>Zoeken</b>Harde filters, dan BM25 over recepttekst plus zoekzinnen per recept.<span class="who">code</span></li>
+      <li><b>Uitleg</b>Het model kiest alleen welke feiten; de app schrijft de zin.<span class="who model">model kiest</span></li>
+    </ol>
+    <p style="margin-top:16px">Allergievragen worden altijd geweigerd, ook als het model ze mist. Het model draait via de Claude-CLI met alle tools uit en zonder geheimen in de omgeving.</p>
+    <figure class="shot">
+      <img src="img/advies.gif" alt="Opname: de adviseur beantwoordt 'iets snels zonder ui, vegetarisch' met passende recepten" width="1200" height="1010" loading="lazy">
+      <figcaption>De adviseur lokaal, met het model aan. Online draait alleen de prijsrekenaar.</figcaption>
+    </figure>
+  </section>
+
+  <section id="keuzes">
+    <div class="num-label">03 · Keuzes</div>
+    <h2 class="section-title">Wat ik koos, en waarom</h2>
+    <div class="table-wrap">
+      <table class="dec">
+        <tr><th>Keuze</th><th>Waarom</th></tr>
+        <tr><td>Geen embeddings in de app</td><td>Gemeten op 23 moeilijke vragen: embeddings 16/23, BM25 12/23. Het ontwerp haalde de doelen zonder, en zonder API-sleutel per zoekvraag. Bij meer recepten zou ik hybride zoeken kiezen.</td></tr>
+        <tr><td>Model leest, code beslist</td><td>Dieet en uitsluitingen zijn ja of nee. Dat hoort in code, niet in een gok.</td></tr>
+        <tr><td>App schrijft de uitleg</td><td>Vrije AI-zinnen verzonnen details (set 2 en 3).</td></tr>
+        <tr><td>Allergie altijd weigeren</td><td>Te riskant om te beloven. Code weigert, ook als het model het mist.</td></tr>
+        <tr><td>AI niet online</td><td>Hij draait op mijn persoonlijke Claude-login; online vraagt een eigen API-sleutel, een kostenlimiet en rate limiting.</td></tr>
+        <tr><td>Geen AH-scraper</td><td>Prijzen met de hand overgenomen; nooit beveiliging omzeilen.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="resultaat">
+    <div class="num-label">04 · Resultaat</div>
+    <h2 class="section-title">De lat bleef staan, het ontwerp veranderde</h2>
+    <p>Vóór de verbeteringen legde ik zeven doelen vast. Elke eindset had 100 vragen, gemaakt door een ánder model dan het bouwende, en draaide precies één keer op bevroren code. Haalde een set de doelen niet, dan werd hij een ontwikkelset en kwam er een nieuwe.</p>
+    <div class="table-wrap">
+      <table class="dec">
+        <tr><th>Set</th><th>Uitkomst</th><th>Wat ik daarna deed</th></tr>
+        <tr><td>Set 1</td><td>Duidelijke vragen 34%, vage vragen 20%. Doelen niet gehaald.</td><td>Het model mag de vraag lezen</td></tr>
+        <tr><td>Set 2 en 3</td><td>Telkens één verzonnen detail in een AI-zin (“met tacos” bij wraps).</td><td>Het model kiest alleen feiten; de app schrijft de zin</td></tr>
+        <tr><td>Set 4</td><td class="hl">Alle zeven doelen gehaald.</td><td>Klaar</td></tr>
+      </table>
+    </div>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat"><div class="v">0 / 164</div><div class="l">recepten die een harde eis breken</div></div>
+      <div class="stat"><div class="v">94%</div><div class="l">goed recept in top 3, duidelijke vragen</div></div>
+      <div class="stat"><div class="v">89%</div><div class="l">goed recept in top 3, vage vragen</div></div>
+      <div class="stat"><div class="v">0</div><div class="l">feitelijke fouten in AI-zinnen</div></div>
+    </div>
+    <p>Ter vergelijking: drie willekeurige recepten raken een vage vraag in ongeveer 11% van de gevallen.</p>
+  </section>
+
+  <section id="grenzen">
+    <div class="num-label">05 · Grenzen</div>
+    <h2 class="section-title">Wat nog niet goed is</h2>
+    <ul>
+      <li>De vragen en labels zijn door AI-modellen gemaakt, niet door echte gebruikers, en elke set draaide één keer. Lees 89% als indicatie: 35 vragen per categorie.</li>
+      <li>De AI-adviseur draait alleen lokaal.</li>
+      <li>Een pilot: 56 recepten, alleen Albert Heijn, prijzen als handmatige momentopname.</li>
+      <li>Niet gemeten: of mensen de AI-uitleg beter vinden dan de vaste.</li>
+    </ul>
+  </section>
+
+  <section id="geleerd">
+    <div class="num-label">06 · Wat ik leerde</div>
+    <h2 class="section-title">Leg de lat vast vóór je gaat bouwen</h2>
+    <p>Omdat de doelen vastlagen, kon ik een tegenvallende set niet wegpraten: ik moest het ontwerp veranderen. Volgende keer zou ik eerder echte gebruikers en menselijke labels erbij halen, structured output via de API gebruiken, en elke AI-aanroep loggen.</p>
+  </section>
+
+  <div class="cs-next">
+    <a class="btn ghost" href="projecten.html">← Alle projecten</a>
+    <a class="btn ghost" href="https://weekmenu-sigma.vercel.app" target="_blank" rel="noopener">Live prijsrekenaar</a>
+    <a class="btn primary" href="https://github.com/yoelhaddis-rgb/weekmenu" target="_blank" rel="noopener">Bekijk de code →</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Yoël Haddis</p>
+    <div class="links">
+      <a href="mailto:yoelhaddis@gmail.com">E-mail</a>
+      <a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
