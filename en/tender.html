@@ -78,10 +78,10 @@
           <tr><th>Choice</th><th>Why</th></tr>
           <tr><td>A person always decides</td><td>The AI suggests; a missed opportunity costs more than a false alarm.</td></tr>
           <tr><td>Evidence quotes required</td><td>Against hallucinations: every quote must appear word for word in the source.</td></tr>
-          <tr><td>Recall over precision</td><td>Better to review ten too many than to miss one good one.</td></tr>
+          <tr><td>Recall over precision</td><td>Better to review ten too many than to miss one good one. That is the goal; the first run does not reach it yet (see Limits).</td></tr>
           <tr><td>No confidence percentage</td><td>The model is not calibrated, so “87% sure” would be fake precision. Three categories with evidence instead.</td></tr>
           <tr><td>Budget cap</td><td>Money is reserved before every AI call, so no surprises.</td></tr>
-          <tr><td>Tender text is untrusted</td><td>Against prompt injection: instructions in the text are ignored and reported.</td></tr>
+          <tr><td>Tender text is untrusted</td><td>Against prompt injection: the prompt tells the model to ignore and report instructions in the text. That is an instruction, not a hard control.</td></tr>
         </table>
       </div>
     </div>
@@ -106,6 +106,8 @@
       <h2>What is not good yet</h2>
       <ul>
         <li>No accuracy number yet (see above).</li>
+        <li>The model gave HIGH 0 times, and rated 9 of the 20 likely relevant tenders LOW. For “better too many than too few” that is too strict; a first fix is to also flag what the keywords find.</li>
+        <li>“6 of 6 quotes found word for word” proves the quotes really are in the source, not that they support the rating well.</li>
         <li>Only the short TED texts are read, not the tender documents (PDFs).</li>
         <li>The prompt-injection defence follows the common approach, but has not been tested with an attack set.</li>
         <li>A student prototype, not affiliated with or endorsed by Wilo.</li>

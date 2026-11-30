@@ -55,12 +55,12 @@
 
   <section id="aanpak">
     <div class="container">
-      <h2>LLM query understanding + BM25 retrieval + grounded, code-checked generation</h2>
+      <h2>Het model leest en kiest kandidaten, code bewaakt de harde eisen</h2>
       <ol class="steps">
         <li><b>Vaste lezer</b>Regels lezen de vraag. Is hij duidelijk, dan is er geen model nodig.<span class="who">code</span></li>
         <li><b>Model leest</b>Bij twijfel zet Claude Haiku de zin om in velden (JSON).<span class="who model">model</span></li>
         <li><b>Code checkt</b>Ontkenningen, dieetwoorden en tijd opnieuw lezen. De strengste lezing wint.<span class="who">code</span></li>
-        <li><b>Zoeken</b>Harde filters, dan BM25 over recepttekst plus zoekzinnen per recept.<span class="who">code</span></li>
+        <li><b>Zoeken</b>Eerst harde filters in code. Bij een vage vraag kiest het model tot 8 kandidaten uit de 56 recepten; anders rangschikt BM25.<span class="who model">model en code</span></li>
         <li><b>Uitleg</b>Het model kiest alleen welke feiten; de app schrijft de zin.<span class="who model">model kiest</span></li>
       </ol>
       <p>Allergievragen worden altijd geweigerd, ook als het model ze mist. Het model draait via de Claude-CLI met alle tools uit en zonder geheimen in de omgeving.</p>
@@ -77,7 +77,7 @@
       <div class="table-wrap">
         <table class="dec">
           <tr><th>Keuze</th><th>Waarom</th></tr>
-          <tr><td>Geen embeddings in de app</td><td>Gemeten op 23 moeilijke vragen: embeddings 16/23, BM25 12/23. Het ontwerp haalde de doelen zonder, en zonder API-sleutel per zoekvraag. Bij meer recepten zou ik hybride zoeken kiezen.</td></tr>
+          <tr><td>Geen embeddings in de app</td><td>Gemeten op 23 moeilijke vragen: embeddings 16/23, BM25 12/23. Met 56 recepten kan het model de hele lijst lezen en zelf kandidaten kiezen, dus het ontwerp haalde de doelen zonder embeddings. Bij duizenden recepten werkt dat niet meer: dan eerst BM25 of embeddings voor een top-k, en het model alleen laten herordenen.</td></tr>
           <tr><td>Model leest, code beslist</td><td>Dieet en uitsluitingen zijn ja of nee. Dat hoort in code, niet in een gok.</td></tr>
           <tr><td>App schrijft de uitleg</td><td>Vrije AI-zinnen verzonnen details (set 2 en 3).</td></tr>
           <tr><td>Allergie altijd weigeren</td><td>Te riskant om te beloven. Code weigert, ook als het model het mist.</td></tr>
@@ -104,7 +104,7 @@
         <div class="measure ticks"><span class="num">100%</span><small>van de 164 getoonde recepten hield zich aan alle harde eisen</small></div>
         <div class="measure ticks"><span class="num">94%</span><small>goed recept in top 3, duidelijke vragen</small></div>
         <div class="measure ticks"><span class="num">89%</span><small>goed recept in top 3, vage vragen</small></div>
-        <div class="measure ticks"><span class="num">0</span><small>feitelijke fouten in AI-zinnen</small></div>
+        <div class="measure ticks"><span class="num">0</span><small>feitelijke fouten in de uitleg (beoordeeld door een ander model)</small></div>
       </div>
       <p>Ter vergelijking: drie willekeurige recepten raken een vage vraag in ongeveer 11% van de gevallen.</p>
     </div>
@@ -115,6 +115,8 @@
       <h2>Wat nog niet goed is</h2>
       <ul>
         <li>De vragen en labels zijn door AI-modellen gemaakt, niet door echte gebruikers, en elke set draaide één keer. Lees 89% als indicatie: 35 vragen per categorie.</li>
+        <li>Na eindset 4 vond een review nog 2 gevallen die mijn controle miste (onder meer “zonder peper” terwijl peper in de bereidingsstappen stond). Opgelost met strengere uitsluitingen, maar niet opnieuw op een verse set getoetst.</li>
+        <li>De 164 getoonde recepten komen uit 70 vragen en een lijst van maar 56 recepten; het zijn dus geen 164 losse metingen. Mijn controle kijkt naar de ingrediëntenlijst, niet naar de bereidingsstappen.</li>
         <li>De AI-adviseur draait alleen lokaal.</li>
         <li>Een pilot: 56 recepten, alleen Albert Heijn, prijzen als handmatige momentopname.</li>
         <li>Niet gemeten: of mensen de AI-uitleg beter vinden dan de vaste.</li>

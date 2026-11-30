@@ -59,7 +59,7 @@
         <li><b>Data</b>Uit één zipbestand van 11 GB alleen de nodige stukjes ophalen, met HTTP range requests.</li>
         <li><b>Testset</b>58 clips × 10 beelden = 580, gekozen met een vaste regel zonder toeval.</li>
         <li><b>Modellen</b>YOLO11n en YOLO11m zoals ze zijn, klasse “persoon”, beeldgrootte 1280.</li>
-        <li><b>Meten</b>Eigen AP-code, gecontroleerd tegen pycocotools, de standaardtool.</li>
+        <li><b>Meten</b>Eigen AP-code, gecontroleerd tegen pycocotools, de standaardtool (op een variant zonder de scheidsrechtersregel).</li>
         <li><b>Fouten</b>Elke fout krijgt een soort: slecht geplaatst vakje, waarschijnlijk iemand naast het veld, …</li>
       </ol>
       <p>De gekozen beelden staan vast in de repo, de code heeft 155 tests en de CI draait ruff en mypy in strikte modus.</p>
@@ -74,8 +74,8 @@
           <tr><th>Keuze</th><th>Alternatief</th><th>Waarom</th></tr>
           <tr><td>Niet trainen, alleen meten</td><td>Meteen fine-tunen</td><td>Eerst een eerlijke nulmeting; anders weet je niet of een verbetering echt is.</td></tr>
           <tr><td>Beeldgrootte 1280</td><td>Standaard 640, sneller</td><td>Spelers ver weg zijn bij 640 maar een paar pixels: onvindbaar.</td></tr>
-          <tr><td>Drempel 0,05</td><td>Standaard 0,25</td><td>AP schuift zelf over alle drempels; vooraf niets weggooien.</td></tr>
-          <tr><td>Eigen meetcode plus controle</td><td>Alleen pycocotools</td><td>Ik snap elke regel, en de controle laat zien dat hij klopt (verschil kleiner dan 0,00001).</td></tr>
+          <tr><td>Drempel 0,05</td><td>Standaard 0,25</td><td>AP schuift zelf over de drempels, dus vooraf weinig weggooien. Gebruikelijk is 0,001; met 0,05 is de AP een kleine onderschatting.</td></tr>
+          <tr><td>Eigen meetcode plus controle</td><td>Alleen pycocotools</td><td>Ik snap elke regel, en de controle laat zien dat hij klopt (verschil kleiner dan 0,00001). pycocotools kent mijn scheidsrechtersregel niet, dus die controle draait op een variant zonder die regel.</td></tr>
           <tr><td>Scheidsrechters negeren</td><td>Als fout tellen</td><td>Het model kent alleen “persoon”. Dit verhoogt de score een klein beetje, en dat staat in de documentatie.</td></tr>
           <tr><td>Vaste regel voor de beelden</td><td>Willekeurig kiezen</td><td>Geen kersen plukken; elke run gebruikt dezelfde 580 beelden.</td></tr>
         </table>
@@ -90,10 +90,10 @@
         <div class="measure ticks"><span class="num">0,886</span><small>AP@0.5, YOLO11n</small></div>
         <div class="measure ticks"><span class="num">0,922</span><small>AP@0.5, YOLO11m</small></div>
         <div class="measure ticks"><span class="num">31 / 124 ms</span><small>per beeld, n / m (Mac, MPS)</small></div>
-        <div class="measure ticks"><span class="num">~69% / ~97%</span><small>recall kleine / grote spelers (m)</small></div>
+        <div class="measure ticks"><span class="num">~69% / ~97%</span><small>recall kleine / grote spelers (m, drempel 0,25, IoU 0,5)</small></div>
       </div>
       <p>Bij de strengere maat AP@[.5:.95] is het verschil groter: 0,557 tegen 0,625. Het grootste probleem zijn kleine spelers in de verte (kleiner dan 50 pixels): daar vindt YOLO11m er maar ongeveer 69%.</p>
-      <p class="note"><b>Het verrassende resultaat.</b> Op 30 beelden die ik zelf blind labelde, scoorden dezelfde modellen 0,21 tot 0,28 in plaats van 0,85 tot 0,89 met de officiële labels. De antwoordsleutel bepaalt de score net zo sterk als het model.</p>
+      <p class="note"><b>Het verrassende resultaat.</b> Op 30 beelden die ik zelf blind labelde, scoorden dezelfde modellen 0,21 tot 0,28 in plaats van 0,85 tot 0,89 met de officiële labels. Het verschil tussen de twee modellen was 0,04; het verschil door de labels was veel groter. Een deel komt door mijn manier van labelen: geen negeerzones voor mensen naast het veld, en lossere vakjes. Hoe de antwoordsleutel gemaakt is, bepaalt de score dus sterk; welk deel precies, heb ik nog niet uitgezocht.</p>
       <figure class="shot">
         <img src="img/detection-example.jpg" alt="YOLO11m tekent vakjes om spelers op een foto van Duitsland–Spanje, WK vrouwen 2019" width="1600" height="1200" loading="lazy">
         <figcaption>Illustratie: YOLO11m (beeldgrootte 1280) op een vrije foto, niet uit SoccerNet. Let op de bankzitters die ook als “persoon” gevonden worden. Foto: “Germany vs Spain women world cup 2019” door <a href="https://commons.wikimedia.org/wiki/User:Liondartois" target="_blank" rel="noopener">Liondartois</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Germany_vs_Spain_women_world_cup_2019.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>; vakjes toegevoegd.</figcaption>

@@ -69,7 +69,7 @@
   <div class="cv-head">
     <div>
       <h1>Yoël Haddis</h1>
-      <p class="role">BSc Artificial Intelligence student (VU Amsterdam). I am learning to build LLM and ML systems, and to measure whether they work. Looking for a part-time AI/ML engineering internship (2 to 3 days a week), Amsterdam area.</p>
+      <p class="role">BSc Artificial Intelligence student (VU Amsterdam). I am learning to build LLM and ML systems, and to measure whether they work. Looking for a part-time AI/ML engineering internship or student job (2 to 3 days a week), Amsterdam area.</p>
     </div>
     <div class="contact-list">
       <a href="mailto:yoelhaddis@gmail.com">yoelhaddis@gmail.com</a>
@@ -102,17 +102,17 @@
     <div>
     <div class="entry">
       <div class="entry-head"><span class="title">Weekmenu: LLM recipe advisor and price engine</span><span class="when">TypeScript, Next.js</span></div>
-      <p>Cheapest Albert Heijn basket with whole packages (56 recipes, 139 products), plus a recipe advisor: LLM query understanding + BM25 retrieval + grounded, code-checked generation. Seven goals fixed in advance; on the final set of 100 unseen questions: <b>all 164</b> shown recipes met every hard constraint, good recipe in the top 3 for <b>94%</b> of clear and <b>89%</b> of vague questions.</p>
+      <p>Cheapest Albert Heijn basket with whole packages (56 recipes, 139 products), plus a recipe advisor: an LLM reads the question and shortlists candidates, code enforces the hard constraints, BM25 ranks. Seven goals fixed in advance; on the final set of 100 unseen questions: <b>all 164</b> shown recipes met every hard constraint, good recipe in the top 3 for <b>94%</b> of clear and <b>89%</b> of vague questions.</p>
       <span class="link"><a href="https://github.com/yoelhaddis-rgb/weekmenu">github.com/yoelhaddis-rgb/weekmenu</a> · <a href="https://weekmenu-sigma.vercel.app">weekmenu-sigma.vercel.app</a></span>
     </div>
     <div class="entry">
       <div class="entry-head"><span class="title">Football player detection audit</span><span class="when">Python, Ultralytics YOLO</span></div>
-      <p>Evaluated COCO-pretrained YOLO11n and YOLO11m on 580 SoccerNet frames with my own AP code, verified against pycocotools (difference &lt; 1e-5). <b>AP@0.5 0.886 vs 0.922</b> at 31 vs 124 ms per frame; small players are the weak spot (~69% recall). Self-labelled frames showed the answer key moves the score as much as the model.</p>
+      <p>Evaluated COCO-pretrained YOLO11n and YOLO11m on 580 SoccerNet frames with my own AP code, verified against pycocotools on a variant without my referee rule (difference &lt; 1e-5). <b>AP@0.5 0.886 vs 0.922</b> at 31 vs 124 ms per frame; small players are the weak spot (~69% recall at conf 0.25). On 30 self-labelled frames AP fell to 0.21 to 0.28: how the answer key is made moves the score strongly.</p>
       <span class="link"><a href="https://github.com/yoelhaddis-rgb/football-player-detection">github.com/yoelhaddis-rgb/football-player-detection</a></span>
     </div>
     <div class="entry">
       <div class="entry-head"><span class="title">Tender Intelligence: VU case study (AI for Business), client Wilo</span><span class="when">TypeScript, Gemini</span></div>
-      <p>LLM screening of EU tenders (TED): HIGH/MEDIUM/LOW with zod-validated JSON, mandatory verbatim evidence quotes, a budget ledger and a human who decides. Built an evaluation lab (48 notices, DEV/TEST split, keyword and embedding baselines, Wilson intervals). Measured behaviour: <b>6 of 6</b> quotes verified, <b>€0.065</b> for all 48 notices.</p>
+      <p>LLM screening of EU tenders (TED): HIGH/MEDIUM/LOW with zod-validated JSON, mandatory verbatim evidence quotes, a budget ledger and a human who decides. Built an evaluation lab (48 notices, DEV/TEST split, keyword and embedding baselines, Wilson intervals). Measured behaviour: <b>6 of 6</b> quotes verified, <b>€0.065</b> for all 48 notices at paid-tier prices.</p>
       <span class="link"><a href="https://github.com/yoelhaddis-rgb/tender-intelligence">github.com/yoelhaddis-rgb/tender-intelligence</a></span>
     </div>
     </div>
@@ -136,7 +136,7 @@
     <h2>Skills</h2>
     <div>
     <dl class="skills">
-      <dt>ML / AI</dt><dd>Ultralytics YOLO, model evaluation (AP, recall, hit@k, Wilson intervals), LLM APIs (Claude, Gemini), structured output, BM25 retrieval, embeddings</dd>
+      <dt>ML / AI</dt><dd>Ultralytics YOLO, model evaluation (AP, recall, hit@k, Wilson intervals), LLMs (Gemini API; Claude via the Claude Code CLI), structured output, BM25 retrieval, embeddings</dd>
       <dt>Engineering</dt><dd>Python, TypeScript, Next.js, React, Prisma, SQL, Vitest, Playwright, unittest, ruff, mypy, GitHub Actions CI, Vercel, agentic coding (Claude Code)</dd>
       <dt>Languages</dt><dd>Dutch, English</dd>
     </dl>

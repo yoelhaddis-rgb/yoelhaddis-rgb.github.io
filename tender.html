@@ -78,10 +78,10 @@
           <tr><th>Keuze</th><th>Waarom</th></tr>
           <tr><td>Mens beslist altijd</td><td>De AI stelt voor; een gemiste kans kost meer dan een vals alarm.</td></tr>
           <tr><td>Bewijscitaten verplicht</td><td>Tegen hallucinaties: elk citaat moet letterlijk in de bron staan.</td></tr>
-          <tr><td>Recall boven precision</td><td>Liever tien te veel bekijken dan één goede missen.</td></tr>
+          <tr><td>Recall boven precision</td><td>Liever tien te veel bekijken dan één goede missen. Dat is het doel; de eerste run haalt het nog niet (zie Grenzen).</td></tr>
           <tr><td>Geen zekerheidspercentage</td><td>Het model is niet gekalibreerd, dus “87% zeker” zou nep-precisie zijn. Liever drie categorieën met bewijs.</td></tr>
           <tr><td>Budgetplafond</td><td>Geld wordt vóór elke AI-aanroep gereserveerd, dus geen verrassingen.</td></tr>
-          <tr><td>Tendertekst is onbetrouwbaar</td><td>Tegen prompt injection: instructies in de tekst worden genegeerd en gemeld.</td></tr>
+          <tr><td>Tendertekst is onbetrouwbaar</td><td>Tegen prompt injection: de prompt laat het model instructies in de tekst negeren en melden. Dat is een instructie, geen harde controle.</td></tr>
         </table>
       </div>
     </div>
@@ -106,6 +106,8 @@
       <h2>Wat nog niet goed is</h2>
       <ul>
         <li>Nog geen nauwkeurigheidscijfer (zie hierboven).</li>
+        <li>Het model gaf 0 keer HIGH, en zette 9 van de 20 waarschijnlijk relevante aanbestedingen op LOW. Voor “liever te veel dan te weinig” is dat te streng; een eerste oplossing is ook markeren wat de trefwoorden vinden.</li>
+        <li>“6 van 6 citaten letterlijk teruggevonden” bewijst dat de citaten echt in de bron staan, niet dat ze de beoordeling goed onderbouwen.</li>
         <li>Alleen de korte TED-teksten worden gelezen, niet de aanbestedingsdocumenten (pdf’s).</li>
         <li>De beveiliging tegen prompt injection volgt de gangbare aanpak, maar is niet getest met een aanvalsset.</li>
         <li>Een studentprototype, niet verbonden aan of goedgekeurd door Wilo.</li>
