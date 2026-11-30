@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football detection | Yoël Haddis</title>
+<meta name="description" content="Case study: how reliable are YOLO11 player detection and its score? An honest evaluation on 580 SoccerNet frames.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="nl" href="https://yoelhaddis-rgb.github.io/football.html">
+<link rel="alternate" hreflang="en" href="https://yoelhaddis-rgb.github.io/en/football.html">
+<link rel="stylesheet" href="../common.css?v=4">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="index.html" aria-label="Yoël Haddis, home">Yoël Haddis</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="../cv.html">CV</a></li>
+        <li><a href="mailto:yoelhaddis@gmail.com">Email</a></li>
+        <li class="lang" aria-label="Language"><a href="../football.html" lang="nl" hreflang="nl">NL</a><span aria-hidden="true">|</span><a lang="en" hreflang="en" aria-current="true">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+
+  <section class="banner">
+    <div class="container">
+      <h1>How reliable is a player detector, and its score?</h1>
+      <p class="lead">I tested two off-the-shelf detection models (YOLO11n and YOLO11m) on 580 frames from real matches. I trained nothing: I built a fair test and measured what a score actually says.</p>
+      <ul class="toc" aria-label="Contents">
+        <li><a href="#probleem">Problem</a></li>
+        <li><a href="#aanpak">Approach</a></li>
+        <li><a href="#keuzes">Choices</a></li>
+        <li><a href="#resultaat">Result</a></li>
+        <li><a href="#grenzen">Limits</a></li>
+        <li><a href="#geleerd">Learned</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="probleem">
+    <div class="container">
+      <h2>A detection score is only worth something if you know how it was made</h2>
+      <p>Detecting players in broadcast footage looks solved: models like YOLO draw boxes around people straight away. But how good is “good”? Distant players are only a few pixels tall, referees are people too, and the answer key itself was made by humans. So my question was not “can I build a detector?” but: <b>how do you measure fairly how good it is?</b></p>
+    </div>
+  </section>
+
+  <section id="aanpak">
+    <div class="container">
+      <h2>Five steps, all reproducible</h2>
+      <ol class="steps">
+        <li><b>Data</b>Fetch only the needed parts of one 11 GB zip file, with HTTP range requests.</li>
+        <li><b>Test set</b>58 clips × 10 frames = 580, picked by a fixed rule without randomness.</li>
+        <li><b>Models</b>YOLO11n and YOLO11m as they are, class “person”, image size 1280.</li>
+        <li><b>Measure</b>My own AP code, checked against pycocotools, the standard tool.</li>
+        <li><b>Errors</b>Every error gets a type: a badly placed box, probably someone beside the pitch, …</li>
+      </ol>
+      <p>The chosen frames are fixed in the repo, the code has 155 tests and CI runs ruff and mypy in strict mode.</p>
+    </div>
+  </section>
+
+  <section id="keuzes">
+    <div class="container">
+      <h2>What I chose, and why not the alternative</h2>
+      <div class="table-wrap">
+        <table class="dec">
+          <tr><th>Choice</th><th>Alternative</th><th>Why</th></tr>
+          <tr><td>Measure, do not train</td><td>Fine-tune straight away</td><td>First an honest baseline; otherwise you cannot tell whether an improvement is real.</td></tr>
+          <tr><td>Image size 1280</td><td>Default 640, faster</td><td>At 640, distant players are only a few pixels: impossible to find.</td></tr>
+          <tr><td>Threshold 0.05</td><td>Default 0.25</td><td>AP sweeps over all thresholds itself; throw nothing away beforehand.</td></tr>
+          <tr><td>Own metric code plus a check</td><td>pycocotools only</td><td>I understand every line, and the check shows it is right (difference below 0.00001).</td></tr>
+          <tr><td>Ignore referees</td><td>Count them as errors</td><td>The model only knows “person”. This raises the score slightly, and the documentation says so.</td></tr>
+          <tr><td>A fixed rule for the frames</td><td>Pick at random</td><td>No cherry-picking; every run uses the same 580 frames.</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultaat">
+    <div class="container">
+      <h2>The larger model wins, but is 4× slower</h2>
+      <div class="stats">
+        <div class="measure ticks"><span class="num">0.886</span><small>AP@0.5, YOLO11n</small></div>
+        <div class="measure ticks"><span class="num">0.922</span><small>AP@0.5, YOLO11m</small></div>
+        <div class="measure ticks"><span class="num">31 / 124 ms</span><small>per frame, n / m (Mac, MPS)</small></div>
+        <div class="measure ticks"><span class="num">~69% / ~97%</span><small>recall small / large players (m)</small></div>
+      </div>
+      <p>On the stricter AP@[.5:.95] the gap is larger: 0.557 against 0.625. The biggest problem is small, distant players (under 50 pixels): YOLO11m finds only about 69% of them.</p>
+      <p class="note"><b>The surprising result.</b> On 30 frames I labelled blind myself, the same models scored 0.21 to 0.28 instead of 0.85 to 0.89 with the official labels. The answer key moves the score as much as the model does.</p>
+      <figure class="shot">
+        <img src="../img/detection-example.jpg" alt="YOLO11m draws boxes around players in a photo of Germany against Spain, Women's World Cup 2019" width="1600" height="1200" loading="lazy">
+        <figcaption>Illustration: YOLO11m (image size 1280) on a free photo, not from SoccerNet. Note the substitutes on the bench, also found as “person”. Photo: “Germany vs Spain women world cup 2019” by <a href="https://commons.wikimedia.org/wiki/User:Liondartois" target="_blank" rel="noopener">Liondartois</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Germany_vs_Spain_women_world_cup_2019.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>; boxes added.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="grenzen">
+    <div class="container">
+      <h2>What is not good yet</h2>
+      <ul>
+        <li>No training: this is an audit of existing models, not a better detector.</li>
+        <li>The error categories are a rule of thumb. A manual check of 40 errors is still open.</li>
+        <li>The 30 self-labelled frames come from one labeller (me), with looser boxes. A signal, not proof.</li>
+        <li>There is no confidence interval around the numbers yet.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="geleerd">
+    <div class="container">
+      <h2>Trust your metric code only after you have checked it</h2>
+      <p>One number says little without the choices behind it: image size, threshold, what counts as an error, and who made the answers. The next step is to test one improvement (for example fine-tuning on small players) under exactly the same rules, so the difference really means something.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="next" aria-label="More">
+  <div class="container">
+    <a class="btn btn--line" href="projects.html">All projects</a>
+    <a class="btn" href="https://github.com/yoelhaddis-rgb/football-player-detection" target="_blank" rel="noopener">View the code</a>
+  </div>
+</nav>
+
+<footer class="foot">
+  <div class="container">
+    <p>Yoël Haddis, The Hague and Amsterdam</p>
+    <ul>
+      <li><a href="mailto:yoelhaddis@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

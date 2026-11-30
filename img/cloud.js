@@ -111,7 +111,7 @@
   addEventListener('resize', () => { resize(); if (!raf) still(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(stage);
   reduce.addEventListener('change', () => { running = !reduce.matches; running ? start() : (stop(), still()); sync(); });
-  function sync() { if (btn) { btn.textContent = running ? 'Pauzeer' : 'Speel af'; btn.setAttribute('aria-pressed', String(!running)); } }
+  function sync() { if (btn) { btn.textContent = running ? (btn.dataset.pause || 'Pauzeer') : (btn.dataset.play || 'Speel af'); btn.setAttribute('aria-pressed', String(!running)); } }
   if (btn) btn.addEventListener('click', () => { running = !running; running ? start() : stop(); sync(); });
   sync();
   stage.classList.add('is-live');

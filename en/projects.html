@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Yoël Haddis</title>
+<meta name="description" content="Three AI/ML projects by Yoël Haddis: Weekmenu, football player detection and Tender Intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="nl" href="https://yoelhaddis-rgb.github.io/projecten.html">
+<link rel="alternate" hreflang="en" href="https://yoelhaddis-rgb.github.io/en/projects.html">
+<link rel="stylesheet" href="../common.css?v=4">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="index.html" aria-label="Yoël Haddis, home">Yoël Haddis</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="../cv.html">CV</a></li>
+        <li><a href="mailto:yoelhaddis@gmail.com">Email</a></li>
+        <li class="lang" aria-label="Language"><a href="../projecten.html" lang="nl" hreflang="nl">NL</a><span aria-hidden="true">|</span><a lang="en" hreflang="en" aria-current="true">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="banner">
+    <div class="container">
+      <h1>What I built, and how I measured whether it works</h1>
+      <p class="lead">Per project: one key number, the technology, and links to the case study, the code and a demo.</p>
+    </div>
+  </section>
+
+  <section class="section--s">
+    <div class="container">
+      <ul class="work">
+        <li>
+          <div>
+            <h2><a href="weekmenu.html">Weekmenu</a></h2>
+            <p>The cheapest Albert Heijn basket in whole packages (56 recipes, 139 products), plus a recipe advisor: LLM query understanding, BM25 retrieval and grounded, code-checked generation.</p>
+            <p class="stack">TypeScript, Next.js, Claude Haiku, BM25</p>
+          </div>
+          <div class="measure ticks"><span class="num">94% / 89%</span><small>good recipe in the top 3 for clear / vague questions (final set 4, 100 questions)</small></div>
+          <div class="links">
+            <a href="weekmenu.html">Case study</a>
+            <a href="https://github.com/yoelhaddis-rgb/weekmenu" target="_blank" rel="noopener">Code</a>
+            <a href="https://weekmenu-sigma.vercel.app" target="_blank" rel="noopener">Live demo (price calculator)</a>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2><a href="football.html">Football player detection</a></h2>
+            <p>An audit of YOLO11n and YOLO11m on 580 SoccerNet frames: my own AP code, error analysis and a test of the answer key itself. No training, but an honest baseline.</p>
+            <p class="stack">Python, Ultralytics YOLO, pycocotools, CI</p>
+          </div>
+          <div class="measure ticks"><span class="num">0.922</span><small>AP@0.5 for YOLO11m, against 0.886 for YOLO11n (4× faster)</small></div>
+          <div class="links">
+            <a href="football.html">Case study</a>
+            <a href="https://github.com/yoelhaddis-rgb/football-player-detection" target="_blank" rel="noopener">Code</a>
+            <span class="none">No live demo (research data)</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2><a href="tender.html">Tender Intelligence</a></h2>
+            <p>VU case (AI for Business) for Wilo: an LLM rates European tenders as HIGH, MEDIUM or LOW with verbatim quotes as evidence. A person decides. This is my individual version.</p>
+            <p class="stack">TypeScript, Next.js, Gemini, zod, Playwright</p>
+          </div>
+          <div class="measure ticks"><span class="num">€0.065</span><small>to analyse all 48 evaluation tenders (paid rate)</small></div>
+          <div class="links">
+            <a href="tender.html">Case study</a>
+            <a href="https://github.com/yoelhaddis-rgb/tender-intelligence" target="_blank" rel="noopener">Code</a>
+            <a href="https://tender-intelligence-iota.vercel.app" target="_blank" rel="noopener">Live demo</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p>Yoël Haddis, The Hague and Amsterdam</p>
+    <ul>
+      <li><a href="mailto:yoelhaddis@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

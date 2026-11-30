@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekmenu | Yoël Haddis</title>
+<meta name="description" content="Case study: een receptadviseur waarin het LLM de vraag leest en code elke harde eis bewaakt. Geëvalueerd met doelen die vooraf vastlagen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="nl" href="https://yoelhaddis-rgb.github.io/weekmenu.html">
+<link rel="alternate" hreflang="en" href="https://yoelhaddis-rgb.github.io/en/weekmenu.html">
+<link rel="stylesheet" href="../common.css?v=4">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="index.html" aria-label="Yoël Haddis, home">Yoël Haddis</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="../cv.html">CV</a></li>
+        <li><a href="mailto:yoelhaddis@gmail.com">Email</a></li>
+        <li class="lang" aria-label="Language"><a href="../weekmenu.html" lang="nl" hreflang="nl">NL</a><span aria-hidden="true">|</span><a lang="en" hreflang="en" aria-current="true">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+
+  <section class="banner">
+    <div class="container">
+      <h1>The model reads, the code decides</h1>
+      <p class="lead">Weekmenu works out the cheapest Albert Heijn basket in whole packages, and has a recipe advisor: you type “something quick without onion, vegetarian” and get recipes that are guaranteed to meet your hard constraints.</p>
+      <ul class="toc" aria-label="Contents">
+        <li><a href="#probleem">Problem</a></li>
+        <li><a href="#aanpak">Approach</a></li>
+        <li><a href="#keuzes">Choices</a></li>
+        <li><a href="#resultaat">Result</a></li>
+        <li><a href="#grenzen">Limits</a></li>
+        <li><a href="#geleerd">Learned</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="probleem">
+    <div class="container">
+      <h2>A language model that reads “without onion” must not get it wrong</h2>
+      <p>People ask vague questions, and a language model is good at those. But diets and exclusions are yes or no: one recipe with onion for “without onion” is an error, not a small deviation. A model also likes to make up details. The question was: <b>how do you use an LLM for language without letting it break the hard constraints?</b></p>
+      <p>The other part of the app, the price calculator, deliberately uses no AI: 56 recipes and 139 Albert Heijn products, and code that finds the cheapest combination of whole packages. Where a fixed answer exists, I use plain code.</p>
+    </div>
+  </section>
+
+  <section id="aanpak">
+    <div class="container">
+      <h2>LLM query understanding + BM25 retrieval + grounded, code-checked generation</h2>
+      <ol class="steps">
+        <li><b>Fixed reader</b>Rules read the question. If it is clear, no model is needed.<span class="who">code</span></li>
+        <li><b>Model reads</b>When in doubt, Claude Haiku turns the sentence into fields (JSON).<span class="who model">model</span></li>
+        <li><b>Code checks</b>Negations, diet words and time are read again. The strictest reading wins.<span class="who">code</span></li>
+        <li><b>Search</b>Hard filters, then BM25 over recipe text plus search phrases per recipe.<span class="who">code</span></li>
+        <li><b>Explanation</b>The model only picks which facts; the app writes the sentence.<span class="who model">model picks</span></li>
+      </ol>
+      <p>Allergy questions are always refused, even when the model misses them. The model runs through the Claude CLI with all tools off and no secrets in the environment.</p>
+      <figure class="shot">
+        <img src="../img/advies.gif" alt="Recording: the advisor answers 'something quick without onion, vegetarian' with matching recipes" width="1200" height="1010" loading="lazy">
+        <figcaption>The advisor running locally, with the model on. Only the price calculator runs online.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="keuzes">
+    <div class="container">
+      <h2>What I chose, and why</h2>
+      <div class="table-wrap">
+        <table class="dec">
+          <tr><th>Choice</th><th>Why</th></tr>
+          <tr><td>No embeddings in the app</td><td>Measured on 23 hard questions: embeddings 16/23, BM25 12/23. The design met the goals without them, and without an API key per search. With more recipes I would choose hybrid search.</td></tr>
+          <tr><td>Model reads, code decides</td><td>Diets and exclusions are yes or no. That belongs in code, not in a guess.</td></tr>
+          <tr><td>The app writes the explanation</td><td>Free-form AI sentences made up details (sets 2 and 3).</td></tr>
+          <tr><td>Always refuse allergies</td><td>Too risky to promise. Code refuses, even when the model misses it.</td></tr>
+          <tr><td>AI not online</td><td>It runs on my personal Claude login; going online needs its own API key, a cost limit and rate limiting.</td></tr>
+          <tr><td>No Albert Heijn scraper</td><td>Prices copied by hand; never get around security.</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultaat">
+    <div class="container">
+      <h2>The bar stayed, the design changed</h2>
+      <p>Before the improvements I fixed seven goals. Each final set had 100 questions, written by a different model than the one building, and ran exactly once on frozen code. If a set missed the goals, it became a development set and a new one followed.</p>
+      <div class="table-wrap">
+        <table class="dec">
+          <tr><th>Set</th><th>Outcome</th><th>What I did next</th></tr>
+          <tr><td>Set 1</td><td>Clear questions 34%, vague questions 20%. Goals missed.</td><td>Let the model read the question</td></tr>
+          <tr><td>Sets 2 and 3</td><td>Each time one made-up detail in an AI sentence (“with tacos” for wraps).</td><td>The model only picks facts; the app writes the sentence</td></tr>
+          <tr><td>Set 4</td><td class="hl">All seven goals met.</td><td>Done</td></tr>
+        </table>
+      </div>
+      <div class="stats">
+        <div class="measure ticks"><span class="num">100%</span><small>of the 164 recipes shown met every hard constraint</small></div>
+        <div class="measure ticks"><span class="num">94%</span><small>good recipe in the top 3, clear questions</small></div>
+        <div class="measure ticks"><span class="num">89%</span><small>good recipe in the top 3, vague questions</small></div>
+        <div class="measure ticks"><span class="num">0</span><small>factual errors in AI sentences</small></div>
+      </div>
+      <p>For comparison: three random recipes match a vague question in about 11% of cases.</p>
+    </div>
+  </section>
+
+  <section id="grenzen">
+    <div class="container">
+      <h2>What is not good yet</h2>
+      <ul>
+        <li>The questions and labels were made by AI models, not by real users, and each set ran once. Read 89% as an indication: 35 questions per category.</li>
+        <li>The AI advisor only runs locally.</li>
+        <li>A pilot: 56 recipes, Albert Heijn only, prices as a manual snapshot.</li>
+        <li>Not measured: whether people prefer the AI explanation to the fixed one.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="geleerd">
+    <div class="container">
+      <h2>Fix the bar before you start building</h2>
+      <p>Because the goals were fixed, I could not explain away a disappointing set: I had to change the design. Next time I would bring in real users and human labels sooner, use structured output through the API, and log every AI call.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="next" aria-label="More">
+  <div class="container">
+    <a class="btn btn--line" href="projects.html">All projects</a>
+    <a class="btn btn--line" href="https://weekmenu-sigma.vercel.app" target="_blank" rel="noopener">Live price calculator</a>
+    <a class="btn" href="https://github.com/yoelhaddis-rgb/weekmenu" target="_blank" rel="noopener">View the code</a>
+  </div>
+</nav>
+
+<footer class="foot">
+  <div class="container">
+    <p>Yoël Haddis, The Hague and Amsterdam</p>
+    <ul>
+      <li><a href="mailto:yoelhaddis@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

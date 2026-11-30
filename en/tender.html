@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tender Intelligence | Yoël Haddis</title>
+<meta name="description" content="Case study: screening European tenders with an LLM, verbatim evidence quotes and a person who decides. VU case for Wilo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="nl" href="https://yoelhaddis-rgb.github.io/tender.html">
+<link rel="alternate" hreflang="en" href="https://yoelhaddis-rgb.github.io/en/tender.html">
+<link rel="stylesheet" href="../common.css?v=4">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="index.html" aria-label="Yoël Haddis, home">Yoël Haddis</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="../cv.html">CV</a></li>
+        <li><a href="mailto:yoelhaddis@gmail.com">Email</a></li>
+        <li class="lang" aria-label="Language"><a href="../tender.html" lang="nl" hreflang="nl">NL</a><span aria-hidden="true">|</span><a lang="en" hreflang="en" aria-current="true">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+
+  <section class="banner">
+    <div class="container">
+      <h1>Screening tenders with evidence, and a person who decides</h1>
+      <p class="lead">VU case (AI for Business) with Wilo as the client. An LLM rates European tenders, every quote is traced back word for word in the source, and the salesperson makes the decision. This is my individual version.</p>
+      <ul class="toc" aria-label="Contents">
+        <li><a href="#probleem">Problem</a></li>
+        <li><a href="#aanpak">Approach</a></li>
+        <li><a href="#keuzes">Choices</a></li>
+        <li><a href="#resultaat">Result</a></li>
+        <li><a href="#grenzen">Limits</a></li>
+        <li><a href="#geleerd">Learned</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="probleem">
+    <div class="container">
+      <h2>About 200 tenders a week, 3 to 5% of them relevant</h2>
+      <p>According to the case, about 200 European tenders appear each week, of which only 3 to 5% are relevant to Wilo (pumps for wastewater and sewers). Searching by hand takes hours. The sales engineers at Wilo Martin and Wilo Steinhardt need a short list they can trust <b>and check</b>.</p>
+    </div>
+  </section>
+
+  <section id="aanpak">
+    <div class="container">
+      <h2>Five fixed steps, no agent</h2>
+      <ol class="steps">
+        <li><b>Fetch</b>TED API, six countries, filtered on product codes (CPV).<span class="who">code</span></li>
+        <li><b>Catalogue</b>23 Wilo applications with synonyms in Dutch, German and English.<span class="who">code</span></li>
+        <li><b>LLM analysis</b>Gemini returns HIGH, MEDIUM or LOW in JSON, validated with zod.<span class="who model">model</span></li>
+        <li><b>Evidence check</b>Every quote must appear word for word in the source text.<span class="who">code</span></li>
+        <li><b>A person decides</b>Never reject or delete automatically.<span class="who">person</span></li>
+      </ol>
+      <p>Every AI call first reserves budget in a ledger (cap €10). The demo uses recorded answers and needs no API key.</p>
+      <figure class="shot">
+        <img src="../img/tender.gif" alt="Recording: dashboard, a MEDIUM tender, the evidence quote and the decision form" width="900" height="540" loading="lazy">
+        <figcaption>From the dashboard to a MEDIUM tender, the evidence quote and the decision form (local demo with recorded answers).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="keuzes">
+    <div class="container">
+      <h2>What I chose, and why</h2>
+      <div class="table-wrap">
+        <table class="dec">
+          <tr><th>Choice</th><th>Why</th></tr>
+          <tr><td>A person always decides</td><td>The AI suggests; a missed opportunity costs more than a false alarm.</td></tr>
+          <tr><td>Evidence quotes required</td><td>Against hallucinations: every quote must appear word for word in the source.</td></tr>
+          <tr><td>Recall over precision</td><td>Better to review ten too many than to miss one good one.</td></tr>
+          <tr><td>No confidence percentage</td><td>The model is not calibrated, so “87% sure” would be fake precision. Three categories with evidence instead.</td></tr>
+          <tr><td>Budget cap</td><td>Money is reserved before every AI call, so no surprises.</td></tr>
+          <tr><td>Tender text is untrusted</td><td>Against prompt injection: instructions in the text are ignored and reported.</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultaat">
+    <div class="container">
+      <h2>Behaviour measured, accuracy deliberately not yet</h2>
+      <p>The evaluation lab is in place: 48 fixed tenders, split into 24 development and 24 test, three methods side by side (keywords as a baseline, embeddings and the LLM), blind labelling and Wilson intervals as the uncertainty margin.</p>
+      <p class="note"><b>Why no accuracy number yet?</b> Labelling takes Wilo knowledge: which tender is really interesting? The team did not have it; 3 of the 48 are labelled. The next step is a <b>shadow pilot</b>: the tool runs alongside the salespeople, and their real choices become the labels.</p>
+      <div class="stats">
+        <div class="measure ticks"><span class="num">19 / 29</span><small>MEDIUM / LOW of all 48</small></div>
+        <div class="measure ticks"><span class="num">6 / 6</span><small>quotes found word for word</small></div>
+        <div class="measure ticks"><span class="num">~7.4 s</span><small>per tender</small></div>
+        <div class="measure ticks"><span class="num">€0.065</span><small>for all 48 (paid rate)</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="grenzen">
+    <div class="container">
+      <h2>What is not good yet</h2>
+      <ul>
+        <li>No accuracy number yet (see above).</li>
+        <li>Only the short TED texts are read, not the tender documents (PDFs).</li>
+        <li>The prompt-injection defence follows the common approach, but has not been tested with an attack set.</li>
+        <li>A student prototype, not affiliated with or endorsed by Wilo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="geleerd">
+    <div class="container">
+      <h2>An AI tool only has value when people use it</h2>
+      <p>My minor Managing Digital Innovation teaches me that technology alone is not enough. So next to the pipeline I also designed how to introduce it safely: a person who always decides, an honest business case (including a negative scenario) and a shadow pilot instead of everything at once.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="next" aria-label="More">
+  <div class="container">
+    <a class="btn btn--line" href="projects.html">All projects</a>
+    <a class="btn btn--line" href="https://tender-intelligence-iota.vercel.app" target="_blank" rel="noopener">Live demo</a>
+    <a class="btn" href="https://github.com/yoelhaddis-rgb/tender-intelligence" target="_blank" rel="noopener">View the code</a>
+  </div>
+</nav>
+
+<footer class="foot">
+  <div class="container">
+    <p>Yoël Haddis, The Hague and Amsterdam</p>
+    <ul>
+      <li><a href="mailto:yoelhaddis@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

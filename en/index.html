@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoël Haddis</title>
+<meta name="description" content="AI student learning to build LLM and ML systems, and measuring whether they work. Looking for a part-time AI/ML internship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="nl" href="https://yoelhaddis-rgb.github.io/index.html">
+<link rel="alternate" hreflang="en" href="https://yoelhaddis-rgb.github.io/en/index.html">
+<link rel="stylesheet" href="../common.css?v=4">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="index.html" aria-label="Yoël Haddis, home">Yoël Haddis</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="../cv.html">CV</a></li>
+        <li><a href="mailto:yoelhaddis@gmail.com">Email</a></li>
+        <li class="lang" aria-label="Language"><a href="../index.html" lang="nl" hreflang="nl">NL</a><span aria-hidden="true">|</span><a lang="en" hreflang="en" aria-current="true">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <h1>I am learning to build LLM and ML systems.</h1>
+        <p class="lead">And I measure whether they work. Third-year AI student at VU Amsterdam.</p>
+        <div class="actions">
+          <a class="btn" href="projects.html">See the projects</a>
+          <a class="btn btn--line" href="../cv.html">Read my CV</a>
+        </div>
+      </div>
+      <figure class="cloud">
+        <div class="cloud-stage ticks" data-cloud>
+          <img src="../img/detection-example.jpg" alt="YOLO11m draws boxes around players in a photo of Germany against Spain, Women's World Cup 2019" width="1600" height="1200">
+          <canvas aria-hidden="true"></canvas>
+          <div class="callout-pt" data-callout aria-hidden="true"><span>person, confidence</span><span class="num">0.92</span></div>
+        </div>
+        <figcaption>
+          <span><span class="dot" aria-hidden="true"></span>The 24 people YOLO11m found in a free match photo, drawn as points. Photo: <a href="https://commons.wikimedia.org/wiki/File:Germany_vs_Spain_women_world_cup_2019.jpg" target="_blank" rel="noopener">Liondartois</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</span>
+          <button class="pause" type="button" data-cloud-pause data-pause="Pause" data-play="Play" aria-pressed="false">Pause</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="projecten">
+    <div class="container">
+      <div class="head">
+        <h2>Three projects, each with an honest measurement</h2>
+      </div>
+      <ul class="work">
+        <li>
+          <div>
+            <h3><a href="weekmenu.html">Weekmenu</a></h3>
+            <p>Recipe advice where code guards the hard constraints. The cheapest Albert Heijn groceries in whole packages, plus an LLM advisor. The model reads the question; code checks, searches and filters.</p>
+            <p class="stack">LLM, retrieval, Next.js</p>
+          </div>
+          <div class="measure ticks"><span class="num">100%</span><small>of the 164 recipes shown met every hard constraint (final set 4)</small></div>
+          <div class="links"><a href="weekmenu.html">Read the case study</a></div>
+        </li>
+        <li>
+          <div>
+            <h3><a href="football.html">Football player detection</a></h3>
+            <p>How reliable is a detection score? YOLO11n and YOLO11m tested fairly on 580 match frames, with my own AP code checked against pycocotools.</p>
+            <p class="stack">Computer vision, evaluation, Python</p>
+          </div>
+          <div class="measure ticks"><span class="num">0.922</span><small>AP@0.5 for YOLO11m, against 0.886 for YOLO11n</small></div>
+          <div class="links"><a href="football.html">Read the case study</a></div>
+        </li>
+        <li>
+          <div>
+            <h3><a href="tender.html">Tender Intelligence</a></h3>
+            <p>Screening tenders with evidence. An LLM rates European tenders for Wilo, every quote is checked word for word, and a person decides.</p>
+            <p class="stack">LLM pipeline, evaluation, VU case</p>
+          </div>
+          <div class="measure ticks"><span class="num">6 / 6</span><small>evidence quotes found word for word in the source</small></div>
+          <div class="links"><a href="tender.html">Read the case study</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container about">
+      <div class="head">
+        <h2>Study, work and what I am looking for</h2>
+      </div>
+      <dl>
+        <dt>Study</dt>
+        <dd>BSc Artificial Intelligence, VU Amsterdam<small>2024 to 2027, with the minor Managing Digital Innovation</small></dd>
+        <dt>Now</dt>
+        <dd>Recruiter at Reclyne, since October 2026<small>Finding and approaching candidates on LinkedIn, next to my studies.</small></dd>
+        <dt>Looking for</dt>
+        <dd>A part-time AI/ML internship or student job<small>2 to 3 days a week, Amsterdam area</small></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact">
+      <div>
+        <p>An internship, or a question about a project? Email me.</p>
+        <a class="mail" href="mailto:yoelhaddis@gmail.com">yoelhaddis@gmail.com</a>
+      </div>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="../cv-yoel-haddis.pdf" target="_blank" rel="noopener">CV as PDF</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p>Yoël Haddis, The Hague and Amsterdam</p>
+    <ul>
+      <li><a href="mailto:yoelhaddis@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="../img/cloud-data.js?v=2"></script>
+<script src="../img/cloud.js?v=3"></script>
+</body>
+</html>
