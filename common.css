@@ -13,8 +13,8 @@
 /* Hallmark · reworded "Recruiter bij Reclyne · sinds oktober 2026" to "Recruiter bij Reclyne, sinds oktober 2026" · 63 names the middle dot */
 /* Hallmark · reworded "Zo’n 200 aanbestedingen per week, waarvan 3–5% relevant" to "…waarvan 3 tot 5% relevant" · 19 names the dash */
 /* Hallmark · reworded "Hoe betrouwbaar is een spelerdetector — en zijn score?" to "…spelerdetector, en zijn score?" · 19 names the dash */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=2");
+@import url("./base.css?v=2");
 
 :root {
   --nav-h: 72px;
