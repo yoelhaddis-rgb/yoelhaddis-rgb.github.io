@@ -3,122 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tender Intelligence — Yoël Haddis</title>
+<title>Tender Intelligence | Yoël Haddis</title>
 <meta name="description" content="Case study: Europese aanbestedingen screenen met een LLM, letterlijke bewijscitaten en een mens die beslist. VU-casus voor Wilo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common.css">
 </head>
 <body>
 
-<nav class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html">Yoël Haddis</a>
-    <div class="links">
-      <a href="index.html">Home</a>
-      <a href="projecten.html" class="active">Projecten</a>
-      <a href="cv.html">CV</a>
-    </div>
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="index.html" aria-label="Yoël Haddis, home">Yoël Haddis</a>
+    <nav aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="projecten.html">Projecten</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="mailto:yoelhaddis@gmail.com">E-mail</a></li>
+      </ul>
+    </nav>
   </div>
-</nav>
+</header>
 
-<div class="wrap cs">
+<main class="doc">
 
-  <div class="cs-hero">
-    <span class="eyebrow">Case study · LLM-pipeline · VU-casus</span>
-    <h1 class="headline">Aanbestedingen screenen met bewijs, en een mens die beslist</h1>
-    <p class="sub">VU-casus (AI for Business) met Wilo als opdrachtgever. Een LLM beoordeelt Europese aanbestedingen, elk citaat wordt letterlijk in de bron teruggezocht, en de verkoper neemt de beslissing. Dit is mijn individuele versie.</p>
-    <div class="cs-toc">
-      <a href="#probleem">Probleem</a><a href="#aanpak">Aanpak</a><a href="#keuzes">Keuzes</a><a href="#resultaat">Resultaat</a><a href="#grenzen">Grenzen</a><a href="#geleerd">Geleerd</a>
+  <section class="banner">
+    <div class="container">
+      <h1>Aanbestedingen screenen met bewijs, en een mens die beslist</h1>
+      <p class="lead">VU-casus (AI for Business) met Wilo als opdrachtgever. Een LLM beoordeelt Europese aanbestedingen, elk citaat wordt letterlijk in de bron teruggezocht, en de verkoper neemt de beslissing. Dit is mijn individuele versie.</p>
+      <ul class="toc" aria-label="Inhoud">
+        <li><a href="#probleem">Probleem</a></li>
+        <li><a href="#aanpak">Aanpak</a></li>
+        <li><a href="#keuzes">Keuzes</a></li>
+        <li><a href="#resultaat">Resultaat</a></li>
+        <li><a href="#grenzen">Grenzen</a></li>
+        <li><a href="#geleerd">Geleerd</a></li>
+      </ul>
     </div>
-  </div>
+  </section>
 
   <section id="probleem">
-    <div class="num-label">01 · Probleem</div>
-    <h2 class="section-title">Zo’n 200 aanbestedingen per week, waarvan 3–5% relevant</h2>
-    <p>Volgens de casus verschijnen er per week ongeveer 200 Europese aanbestedingen, waarvan maar 3–5% relevant is voor Wilo (pompen voor afvalwater en riolering). Handmatig zoeken kost uren. De sales engineers van Wilo Martin en Wilo Steinhardt hebben een korte lijst nodig die ze kunnen vertrouwen <b>én controleren</b>.</p>
+    <div class="container">
+      <h2>Zo’n 200 aanbestedingen per week, waarvan 3 tot 5% relevant</h2>
+      <p>Volgens de casus verschijnen er per week ongeveer 200 Europese aanbestedingen, waarvan maar 3 tot 5% relevant is voor Wilo (pompen voor afvalwater en riolering). Handmatig zoeken kost uren. De sales engineers van Wilo Martin en Wilo Steinhardt hebben een korte lijst nodig die ze kunnen vertrouwen <b>én controleren</b>.</p>
+    </div>
   </section>
 
   <section id="aanpak">
-    <div class="num-label">02 · Aanpak</div>
-    <h2 class="section-title">Vijf vaste stappen, geen agent</h2>
-    <ol class="steps">
-      <li><b>Ophalen</b>TED-API, zes landen, filter op productcodes (CPV).<span class="who">code</span></li>
-      <li><b>Catalogus</b>23 Wilo-toepassingen met synoniemen in NL, DE en EN.<span class="who">code</span></li>
-      <li><b>LLM-analyse</b>Gemini geeft HIGH, MEDIUM of LOW in JSON, gecontroleerd met zod.<span class="who model">model</span></li>
-      <li><b>Bewijscheck</b>Elk citaat moet letterlijk in de brontekst staan.<span class="who">code</span></li>
-      <li><b>Mens beslist</b>Nooit automatisch afwijzen of verwijderen.<span class="who">mens</span></li>
-    </ol>
-    <p style="margin-top:16px">Elk AI-gesprek reserveert eerst budget in een grootboek (plafond €10). De demo gebruikt opgenomen antwoorden en heeft geen API-sleutel nodig.</p>
-    <figure class="shot">
-      <img src="img/tender.gif" alt="Opname: dashboard, een MEDIUM-aanbesteding, het bewijscitaat en het beslissingsformulier" width="900" height="540" loading="lazy">
-      <figcaption>Dashboard → een MEDIUM-aanbesteding → het bewijscitaat → het beslissingsformulier (lokale demo met opgenomen antwoorden).</figcaption>
-    </figure>
+    <div class="container">
+      <h2>Vijf vaste stappen, geen agent</h2>
+      <ol class="steps">
+        <li><b>Ophalen</b>TED-API, zes landen, filter op productcodes (CPV).<span class="who">code</span></li>
+        <li><b>Catalogus</b>23 Wilo-toepassingen met synoniemen in NL, DE en EN.<span class="who">code</span></li>
+        <li><b>LLM-analyse</b>Gemini geeft HIGH, MEDIUM of LOW in JSON, gecontroleerd met zod.<span class="who model">model</span></li>
+        <li><b>Bewijscheck</b>Elk citaat moet letterlijk in de brontekst staan.<span class="who">code</span></li>
+        <li><b>Mens beslist</b>Nooit automatisch afwijzen of verwijderen.<span class="who">mens</span></li>
+      </ol>
+      <p>Elk AI-gesprek reserveert eerst budget in een grootboek (plafond €10). De demo gebruikt opgenomen antwoorden en heeft geen API-sleutel nodig.</p>
+      <figure class="shot">
+        <img src="img/tender.gif" alt="Opname: dashboard, een MEDIUM-aanbesteding, het bewijscitaat en het beslissingsformulier" width="900" height="540" loading="lazy">
+        <figcaption>Van het dashboard naar een MEDIUM-aanbesteding, het bewijscitaat en het beslissingsformulier (lokale demo met opgenomen antwoorden).</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section id="keuzes">
-    <div class="num-label">03 · Keuzes</div>
-    <h2 class="section-title">Wat ik koos, en waarom</h2>
-    <div class="table-wrap">
-      <table class="dec">
-        <tr><th>Keuze</th><th>Waarom</th></tr>
-        <tr><td>Mens beslist altijd</td><td>De AI stelt voor; een gemiste kans kost meer dan een vals alarm.</td></tr>
-        <tr><td>Bewijscitaten verplicht</td><td>Tegen hallucinaties: elk citaat moet letterlijk in de bron staan.</td></tr>
-        <tr><td>Recall boven precision</td><td>Liever tien te veel bekijken dan één goede missen.</td></tr>
-        <tr><td>Geen zekerheidspercentage</td><td>Het model is niet gekalibreerd, dus “87% zeker” zou nep-precisie zijn. Liever drie categorieën met bewijs.</td></tr>
-        <tr><td>Budgetplafond</td><td>Geld wordt vóór elke AI-aanroep gereserveerd, dus geen verrassingen.</td></tr>
-        <tr><td>Tendertekst is onbetrouwbaar</td><td>Tegen prompt injection: instructies in de tekst worden genegeerd en gemeld.</td></tr>
-      </table>
+    <div class="container">
+      <h2>Wat ik koos, en waarom</h2>
+      <div class="table-wrap">
+        <table class="dec">
+          <tr><th>Keuze</th><th>Waarom</th></tr>
+          <tr><td>Mens beslist altijd</td><td>De AI stelt voor; een gemiste kans kost meer dan een vals alarm.</td></tr>
+          <tr><td>Bewijscitaten verplicht</td><td>Tegen hallucinaties: elk citaat moet letterlijk in de bron staan.</td></tr>
+          <tr><td>Recall boven precision</td><td>Liever tien te veel bekijken dan één goede missen.</td></tr>
+          <tr><td>Geen zekerheidspercentage</td><td>Het model is niet gekalibreerd, dus “87% zeker” zou nep-precisie zijn. Liever drie categorieën met bewijs.</td></tr>
+          <tr><td>Budgetplafond</td><td>Geld wordt vóór elke AI-aanroep gereserveerd, dus geen verrassingen.</td></tr>
+          <tr><td>Tendertekst is onbetrouwbaar</td><td>Tegen prompt injection: instructies in de tekst worden genegeerd en gemeld.</td></tr>
+        </table>
+      </div>
     </div>
   </section>
 
   <section id="resultaat">
-    <div class="num-label">04 · Resultaat</div>
-    <h2 class="section-title">Gedrag gemeten, nauwkeurigheid bewust nog niet</h2>
-    <p>Het evaluatielab staat: 48 vaste aanbestedingen, gesplitst in 24 ontwikkel en 24 test, drie methoden naast elkaar (trefwoorden als baseline, embeddings en het LLM), blind labelen en Wilson-intervallen als onzekerheidsmarge.</p>
-    <div class="callout"><b>Waarom nog geen nauwkeurigheidscijfer?</b> Labelen vraagt Wilo-kennis: welke aanbesteding is écht interessant? Die had het team niet; 3 van de 48 zijn gelabeld. De volgende stap is een <b>shadow pilot</b>: de tool draait mee naast de verkopers, en hun echte keuzes worden de labels.</div>
-    <div class="stats" style="margin-top:16px">
-      <div class="stat"><div class="v">19 / 29</div><div class="l">MEDIUM / LOW van alle 48</div></div>
-      <div class="stat"><div class="v">6 / 6</div><div class="l">citaten letterlijk teruggevonden</div></div>
-      <div class="stat"><div class="v">~7,4 s</div><div class="l">per aanbesteding</div></div>
-      <div class="stat"><div class="v">€0,065</div><div class="l">voor alle 48 (betaald tarief)</div></div>
+    <div class="container">
+      <h2>Gedrag gemeten, nauwkeurigheid bewust nog niet</h2>
+      <p>Het evaluatielab staat: 48 vaste aanbestedingen, gesplitst in 24 ontwikkel en 24 test, drie methoden naast elkaar (trefwoorden als baseline, embeddings en het LLM), blind labelen en Wilson-intervallen als onzekerheidsmarge.</p>
+      <p class="note"><b>Waarom nog geen nauwkeurigheidscijfer?</b> Labelen vraagt Wilo-kennis: welke aanbesteding is écht interessant? Die had het team niet; 3 van de 48 zijn gelabeld. De volgende stap is een <b>shadow pilot</b>: de tool draait mee naast de verkopers, en hun echte keuzes worden de labels.</p>
+      <div class="stats">
+        <div class="measure ticks"><span class="num">19 / 29</span><small>MEDIUM / LOW van alle 48</small></div>
+        <div class="measure ticks"><span class="num">6 / 6</span><small>citaten letterlijk teruggevonden</small></div>
+        <div class="measure ticks"><span class="num">~7,4 s</span><small>per aanbesteding</small></div>
+        <div class="measure ticks"><span class="num">€0,065</span><small>voor alle 48 (betaald tarief)</small></div>
+      </div>
     </div>
   </section>
 
   <section id="grenzen">
-    <div class="num-label">05 · Grenzen</div>
-    <h2 class="section-title">Wat nog niet goed is</h2>
-    <ul>
-      <li>Nog geen nauwkeurigheidscijfer (zie hierboven).</li>
-      <li>Alleen de korte TED-teksten worden gelezen, niet de aanbestedingsdocumenten (pdf’s).</li>
-      <li>De beveiliging tegen prompt injection volgt de gangbare aanpak, maar is niet getest met een aanvalsset.</li>
-      <li>Een studentprototype, niet verbonden aan of goedgekeurd door Wilo.</li>
-    </ul>
+    <div class="container">
+      <h2>Wat nog niet goed is</h2>
+      <ul>
+        <li>Nog geen nauwkeurigheidscijfer (zie hierboven).</li>
+        <li>Alleen de korte TED-teksten worden gelezen, niet de aanbestedingsdocumenten (pdf’s).</li>
+        <li>De beveiliging tegen prompt injection volgt de gangbare aanpak, maar is niet getest met een aanvalsset.</li>
+        <li>Een studentprototype, niet verbonden aan of goedgekeurd door Wilo.</li>
+      </ul>
+    </div>
   </section>
 
   <section id="geleerd">
-    <div class="num-label">06 · Wat ik leerde</div>
-    <h2 class="section-title">Een AI-tool heeft pas waarde als mensen hem gebruiken</h2>
-    <p>Mijn minor Managing Digital Innovation leert me dat techniek alleen niet genoeg is. Daarom ontwierp ik naast de pipeline ook hoe je hem veilig invoert: een mens die altijd beslist, een eerlijke business case (ook met een negatief scenario) en een shadow pilot in plaats van alles in één keer.</p>
+    <div class="container">
+      <h2>Een AI-tool heeft pas waarde als mensen hem gebruiken</h2>
+      <p>Mijn minor Managing Digital Innovation leert me dat techniek alleen niet genoeg is. Daarom ontwierp ik naast de pipeline ook hoe je hem veilig invoert: een mens die altijd beslist, een eerlijke business case (ook met een negatief scenario) en een shadow pilot in plaats van alles in één keer.</p>
+    </div>
   </section>
 
-  <div class="cs-next">
-    <a class="btn ghost" href="projecten.html">← Alle projecten</a>
-    <a class="btn ghost" href="https://tender-intelligence-iota.vercel.app" target="_blank" rel="noopener">Live demo</a>
-    <a class="btn primary" href="https://github.com/yoelhaddis-rgb/tender-intelligence" target="_blank" rel="noopener">Bekijk de code →</a>
+</main>
+
+<nav class="next" aria-label="Verder">
+  <div class="container">
+    <a class="btn btn--line" href="projecten.html">Alle projecten</a>
+    <a class="btn btn--line" href="https://tender-intelligence-iota.vercel.app" target="_blank" rel="noopener">Live demo</a>
+    <a class="btn" href="https://github.com/yoelhaddis-rgb/tender-intelligence" target="_blank" rel="noopener">Bekijk de code</a>
   </div>
+</nav>
 
-</div>
-
-<footer>
-  <div class="wrap">
-    <p>Yoël Haddis</p>
-    <div class="links">
-      <a href="mailto:yoelhaddis@gmail.com">E-mail</a>
-      <a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a>
-    </div>
+<footer class="foot">
+  <div class="container">
+    <p>Yoël Haddis, Den Haag en Amsterdam</p>
+    <ul>
+      <li><a href="mailto:yoelhaddis@gmail.com">E-mail</a></li>
+      <li><a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
   </div>
 </footer>
 

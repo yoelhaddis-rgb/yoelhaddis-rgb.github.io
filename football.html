@@ -3,121 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Football detection — Yoël Haddis</title>
+<title>Football detection | Yoël Haddis</title>
 <meta name="description" content="Case study: hoe betrouwbaar zijn YOLO11-spelerdetectie en zijn score? Een eerlijke evaluatie op 580 SoccerNet-beelden.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common.css">
 </head>
 <body>
 
-<nav class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html">Yoël Haddis</a>
-    <div class="links">
-      <a href="index.html">Home</a>
-      <a href="projecten.html" class="active">Projecten</a>
-      <a href="cv.html">CV</a>
-    </div>
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="index.html" aria-label="Yoël Haddis, home">Yoël Haddis</a>
+    <nav aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="projecten.html">Projecten</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="mailto:yoelhaddis@gmail.com">E-mail</a></li>
+      </ul>
+    </nav>
   </div>
-</nav>
+</header>
 
-<div class="wrap cs">
+<main class="doc">
 
-  <div class="cs-hero">
-    <span class="eyebrow">Case study · computer vision</span>
-    <h1 class="headline">Hoe betrouwbaar is een spelerdetector — en zijn score?</h1>
-    <p class="sub">Ik toetste twee kant-en-klare detectiemodellen (YOLO11n en YOLO11m) op 580 beelden uit echte wedstrijden. Ik trainde niets: ik bouwde een eerlijke toets en mat wat een score eigenlijk zegt.</p>
-    <div class="cs-toc">
-      <a href="#probleem">Probleem</a><a href="#aanpak">Aanpak</a><a href="#keuzes">Keuzes</a><a href="#resultaat">Resultaat</a><a href="#grenzen">Grenzen</a><a href="#geleerd">Geleerd</a>
+  <section class="banner">
+    <div class="container">
+      <h1>Hoe betrouwbaar is een spelerdetector, en zijn score?</h1>
+      <p class="lead">Ik toetste twee kant-en-klare detectiemodellen (YOLO11n en YOLO11m) op 580 beelden uit echte wedstrijden. Ik trainde niets: ik bouwde een eerlijke toets en mat wat een score eigenlijk zegt.</p>
+      <ul class="toc" aria-label="Inhoud">
+        <li><a href="#probleem">Probleem</a></li>
+        <li><a href="#aanpak">Aanpak</a></li>
+        <li><a href="#keuzes">Keuzes</a></li>
+        <li><a href="#resultaat">Resultaat</a></li>
+        <li><a href="#grenzen">Grenzen</a></li>
+        <li><a href="#geleerd">Geleerd</a></li>
+      </ul>
     </div>
-  </div>
+  </section>
 
   <section id="probleem">
-    <div class="num-label">01 · Probleem</div>
-    <h2 class="section-title">Een detectiescore is pas iets waard als je weet hoe hij tot stand kwam</h2>
-    <p>Spelers herkennen in tv-beelden lijkt opgelost: modellen als YOLO geven direct vakjes om personen. Maar hoe goed is “goed”? Spelers ver weg zijn maar een paar pixels groot, scheidsrechters zijn ook personen, en de antwoordsleutel zelf is door mensen gemaakt. Mijn vraag was daarom niet “kan ik een detector maken?”, maar: <b>hoe meet je eerlijk hoe goed hij is?</b></p>
+    <div class="container">
+      <h2>Een detectiescore is pas iets waard als je weet hoe hij tot stand kwam</h2>
+      <p>Spelers herkennen in tv-beelden lijkt opgelost: modellen als YOLO geven direct vakjes om personen. Maar hoe goed is “goed”? Spelers ver weg zijn maar een paar pixels groot, scheidsrechters zijn ook personen, en de antwoordsleutel zelf is door mensen gemaakt. Mijn vraag was daarom niet “kan ik een detector maken?”, maar: <b>hoe meet je eerlijk hoe goed hij is?</b></p>
+    </div>
   </section>
 
   <section id="aanpak">
-    <div class="num-label">02 · Aanpak</div>
-    <h2 class="section-title">Vijf stappen, alles reproduceerbaar</h2>
-    <ol class="steps">
-      <li><b>Data</b>Uit één zipbestand van 11 GB alleen de nodige stukjes ophalen, met HTTP range requests.</li>
-      <li><b>Testset</b>58 clips × 10 beelden = 580, gekozen met een vaste regel zonder toeval.</li>
-      <li><b>Modellen</b>YOLO11n en YOLO11m zoals ze zijn, klasse “persoon”, beeldgrootte 1280.</li>
-      <li><b>Meten</b>Eigen AP-code, gecontroleerd tegen pycocotools, de standaardtool.</li>
-      <li><b>Fouten</b>Elke fout krijgt een soort: slecht geplaatst vakje, waarschijnlijk iemand naast het veld, …</li>
-    </ol>
-    <p style="margin-top:16px">De gekozen beelden staan vast in de repo, de code heeft 155 tests en de CI draait ruff en mypy in strikte modus.</p>
+    <div class="container">
+      <h2>Vijf stappen, alles reproduceerbaar</h2>
+      <ol class="steps">
+        <li><b>Data</b>Uit één zipbestand van 11 GB alleen de nodige stukjes ophalen, met HTTP range requests.</li>
+        <li><b>Testset</b>58 clips × 10 beelden = 580, gekozen met een vaste regel zonder toeval.</li>
+        <li><b>Modellen</b>YOLO11n en YOLO11m zoals ze zijn, klasse “persoon”, beeldgrootte 1280.</li>
+        <li><b>Meten</b>Eigen AP-code, gecontroleerd tegen pycocotools, de standaardtool.</li>
+        <li><b>Fouten</b>Elke fout krijgt een soort: slecht geplaatst vakje, waarschijnlijk iemand naast het veld, …</li>
+      </ol>
+      <p>De gekozen beelden staan vast in de repo, de code heeft 155 tests en de CI draait ruff en mypy in strikte modus.</p>
+    </div>
   </section>
 
   <section id="keuzes">
-    <div class="num-label">03 · Keuzes</div>
-    <h2 class="section-title">Wat ik koos, en waarom niet het alternatief</h2>
-    <div class="table-wrap">
-      <table class="dec">
-        <tr><th>Keuze</th><th>Alternatief</th><th>Waarom</th></tr>
-        <tr><td>Niet trainen, alleen meten</td><td>Meteen fine-tunen</td><td>Eerst een eerlijke nulmeting; anders weet je niet of een verbetering echt is.</td></tr>
-        <tr><td>Beeldgrootte 1280</td><td>Standaard 640, sneller</td><td>Spelers ver weg zijn bij 640 maar een paar pixels: onvindbaar.</td></tr>
-        <tr><td>Drempel 0,05</td><td>Standaard 0,25</td><td>AP schuift zelf over alle drempels; vooraf niets weggooien.</td></tr>
-        <tr><td>Eigen meetcode plus controle</td><td>Alleen pycocotools</td><td>Ik snap elke regel, en de controle laat zien dat hij klopt (verschil kleiner dan 0,00001).</td></tr>
-        <tr><td>Scheidsrechters negeren</td><td>Als fout tellen</td><td>Het model kent alleen “persoon”. Dit verhoogt de score een klein beetje, en dat staat in de documentatie.</td></tr>
-        <tr><td>Vaste regel voor de beelden</td><td>Willekeurig kiezen</td><td>Geen kersen plukken; elke run gebruikt dezelfde 580 beelden.</td></tr>
-      </table>
+    <div class="container">
+      <h2>Wat ik koos, en waarom niet het alternatief</h2>
+      <div class="table-wrap">
+        <table class="dec">
+          <tr><th>Keuze</th><th>Alternatief</th><th>Waarom</th></tr>
+          <tr><td>Niet trainen, alleen meten</td><td>Meteen fine-tunen</td><td>Eerst een eerlijke nulmeting; anders weet je niet of een verbetering echt is.</td></tr>
+          <tr><td>Beeldgrootte 1280</td><td>Standaard 640, sneller</td><td>Spelers ver weg zijn bij 640 maar een paar pixels: onvindbaar.</td></tr>
+          <tr><td>Drempel 0,05</td><td>Standaard 0,25</td><td>AP schuift zelf over alle drempels; vooraf niets weggooien.</td></tr>
+          <tr><td>Eigen meetcode plus controle</td><td>Alleen pycocotools</td><td>Ik snap elke regel, en de controle laat zien dat hij klopt (verschil kleiner dan 0,00001).</td></tr>
+          <tr><td>Scheidsrechters negeren</td><td>Als fout tellen</td><td>Het model kent alleen “persoon”. Dit verhoogt de score een klein beetje, en dat staat in de documentatie.</td></tr>
+          <tr><td>Vaste regel voor de beelden</td><td>Willekeurig kiezen</td><td>Geen kersen plukken; elke run gebruikt dezelfde 580 beelden.</td></tr>
+        </table>
+      </div>
     </div>
   </section>
 
   <section id="resultaat">
-    <div class="num-label">04 · Resultaat</div>
-    <h2 class="section-title">Het grote model wint, maar is 4× trager</h2>
-    <div class="stats">
-      <div class="stat"><div class="v">0,886</div><div class="l">AP@0.5, YOLO11n</div></div>
-      <div class="stat"><div class="v">0,922</div><div class="l">AP@0.5, YOLO11m</div></div>
-      <div class="stat"><div class="v">31 / 124 ms</div><div class="l">per beeld, n / m (Mac, MPS)</div></div>
-      <div class="stat"><div class="v">~69% / ~97%</div><div class="l">recall kleine / grote spelers (m)</div></div>
+    <div class="container">
+      <h2>Het grote model wint, maar is 4× trager</h2>
+      <div class="stats">
+        <div class="measure ticks"><span class="num">0,886</span><small>AP@0.5, YOLO11n</small></div>
+        <div class="measure ticks"><span class="num">0,922</span><small>AP@0.5, YOLO11m</small></div>
+        <div class="measure ticks"><span class="num">31 / 124 ms</span><small>per beeld, n / m (Mac, MPS)</small></div>
+        <div class="measure ticks"><span class="num">~69% / ~97%</span><small>recall kleine / grote spelers (m)</small></div>
+      </div>
+      <p>Bij de strengere maat AP@[.5:.95] is het verschil groter: 0,557 tegen 0,625. Het grootste probleem zijn kleine spelers in de verte (kleiner dan 50 pixels): daar vindt YOLO11m er maar ongeveer 69%.</p>
+      <p class="note"><b>Het verrassende resultaat.</b> Op 30 beelden die ik zelf blind labelde, scoorden dezelfde modellen 0,21 tot 0,28 in plaats van 0,85 tot 0,89 met de officiële labels. De antwoordsleutel bepaalt de score net zo sterk als het model.</p>
+      <figure class="shot">
+        <img src="img/detection-example.jpg" alt="YOLO11m tekent vakjes om spelers op een foto van Duitsland–Spanje, WK vrouwen 2019" width="1600" height="1200" loading="lazy">
+        <figcaption>Illustratie: YOLO11m (beeldgrootte 1280) op een vrije foto, niet uit SoccerNet. Let op de bankzitters die ook als “persoon” gevonden worden. Foto: “Germany vs Spain women world cup 2019” door <a href="https://commons.wikimedia.org/wiki/User:Liondartois" target="_blank" rel="noopener">Liondartois</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Germany_vs_Spain_women_world_cup_2019.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>; vakjes toegevoegd.</figcaption>
+      </figure>
     </div>
-    <p>Bij de strengere maat AP@[.5:.95] is het verschil groter: 0,557 tegen 0,625. Het grootste probleem zijn kleine spelers in de verte (kleiner dan 50 pixels): daar vindt YOLO11m er maar ongeveer 69%.</p>
-    <div class="callout"><b>Het verrassende resultaat.</b> Op 30 beelden die ik zelf blind labelde, scoorden dezelfde modellen 0,21–0,28 in plaats van 0,85–0,89 met de officiële labels. De antwoordsleutel bepaalt de score net zo sterk als het model.</div>
-    <figure class="shot">
-      <img src="img/detection-example.jpg" alt="YOLO11m tekent vakjes om spelers op een foto van Duitsland–Spanje, WK vrouwen 2019" width="1600" height="1200" loading="lazy">
-      <figcaption>Illustratie: YOLO11m (beeldgrootte 1280) op een vrije foto, niet uit SoccerNet. Let op de bankzitters die ook als “persoon” gevonden worden. Foto: “Germany vs Spain women world cup 2019” door <a href="https://commons.wikimedia.org/wiki/User:Liondartois" target="_blank" rel="noopener">Liondartois</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Germany_vs_Spain_women_world_cup_2019.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>; vakjes toegevoegd.</figcaption>
-    </figure>
   </section>
 
   <section id="grenzen">
-    <div class="num-label">05 · Grenzen</div>
-    <h2 class="section-title">Wat nog niet goed is</h2>
-    <ul>
-      <li>Geen training: dit is een audit van bestaande modellen, geen betere detector.</li>
-      <li>De indeling van fouten is een vuistregel. Een handmatige controle van 40 fouten staat nog open.</li>
-      <li>De 30 zelfgelabelde beelden komen van één labeler (ik), met lossere vakjes. Een signaal, geen bewijs.</li>
-      <li>Er is nog geen betrouwbaarheidsinterval rond de cijfers.</li>
-    </ul>
+    <div class="container">
+      <h2>Wat nog niet goed is</h2>
+      <ul>
+        <li>Geen training: dit is een audit van bestaande modellen, geen betere detector.</li>
+        <li>De indeling van fouten is een vuistregel. Een handmatige controle van 40 fouten staat nog open.</li>
+        <li>De 30 zelfgelabelde beelden komen van één labeler (ik), met lossere vakjes. Een signaal, geen bewijs.</li>
+        <li>Er is nog geen betrouwbaarheidsinterval rond de cijfers.</li>
+      </ul>
+    </div>
   </section>
 
   <section id="geleerd">
-    <div class="num-label">06 · Wat ik leerde</div>
-    <h2 class="section-title">Vertrouw je meetcode pas als je hem gecontroleerd hebt</h2>
-    <p>Eén cijfer zegt weinig zonder de keuzes erachter: beeldgrootte, drempel, wat telt als fout, en wie de antwoorden maakte. De volgende stap is één verbetering testen (bijvoorbeeld fine-tunen op kleine spelers) met precies dezelfde regels, zodat het verschil echt iets betekent.</p>
+    <div class="container">
+      <h2>Vertrouw je meetcode pas als je hem gecontroleerd hebt</h2>
+      <p>Eén cijfer zegt weinig zonder de keuzes erachter: beeldgrootte, drempel, wat telt als fout, en wie de antwoorden maakte. De volgende stap is één verbetering testen (bijvoorbeeld fine-tunen op kleine spelers) met precies dezelfde regels, zodat het verschil echt iets betekent.</p>
+    </div>
   </section>
 
-  <div class="cs-next">
-    <a class="btn ghost" href="projecten.html">← Alle projecten</a>
-    <a class="btn primary" href="https://github.com/yoelhaddis-rgb/football-player-detection" target="_blank" rel="noopener">Bekijk de code →</a>
+</main>
+
+<nav class="next" aria-label="Verder">
+  <div class="container">
+    <a class="btn btn--line" href="projecten.html">Alle projecten</a>
+    <a class="btn" href="https://github.com/yoelhaddis-rgb/football-player-detection" target="_blank" rel="noopener">Bekijk de code</a>
   </div>
+</nav>
 
-</div>
-
-<footer>
-  <div class="wrap">
-    <p>Yoël Haddis</p>
-    <div class="links">
-      <a href="mailto:yoelhaddis@gmail.com">E-mail</a>
-      <a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a>
-    </div>
+<footer class="foot">
+  <div class="container">
+    <p>Yoël Haddis, Den Haag en Amsterdam</p>
+    <ul>
+      <li><a href="mailto:yoelhaddis@gmail.com">E-mail</a></li>
+      <li><a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
   </div>
 </footer>
 

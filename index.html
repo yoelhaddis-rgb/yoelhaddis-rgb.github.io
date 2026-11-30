@@ -4,85 +4,134 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoël Haddis</title>
-<meta name="description" content="AI-student die LLM- en ML-systemen leert bouwen — en meet of ze werken. Zoekt een parttime AI/ML-stage.">
+<meta name="description" content="AI-student die LLM- en ML-systemen leert bouwen, en meet of ze werken. Zoekt een parttime AI/ML-stage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common.css">
 </head>
 <body>
 
-<nav class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html">Yoël Haddis</a>
-    <div class="links">
-      <a href="index.html" class="active">Home</a>
-      <a href="projecten.html">Projecten</a>
-      <a href="cv.html">CV</a>
-    </div>
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="index.html" aria-label="Yoël Haddis, home">Yoël Haddis</a>
+    <nav aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="projecten.html">Projecten</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="mailto:yoelhaddis@gmail.com">E-mail</a></li>
+      </ul>
+    </nav>
   </div>
-</nav>
+</header>
 
-<div class="wrap">
+<main>
 
-  <div class="hero">
-    <span class="eyebrow">AI · Den Haag/Amsterdam</span>
-    <h1 class="headline">AI-student die LLM- en ML-systemen leert bouwen — en meet of ze werken.</h1>
-    <p class="sub">Derdejaars BSc Artificial Intelligence aan de VU Amsterdam (2024–2027), met de minor Managing Digital Innovation. Ik zoek een parttime AI/ML-stage of werkstudentbaan (2–3 dagen per week), regio Amsterdam.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="projecten.html">Bekijk mijn projecten →</a>
-      <a class="btn ghost" href="cv.html">Bekijk mijn cv</a>
-    </div>
-  </div>
-
-  <section>
-    <div class="section-label">Nu</div>
-    <div class="now-card">
-      <h3>Recruiter bij Reclyne · sinds oktober 2026</h3>
-      <p>Kandidaten vinden en benaderen via LinkedIn, naast mijn studie.</p>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Ik leer LLM&#8209; en ML&#8209;systemen bouwen.</h1>
+        <p class="lead">En ik meet of ze werken. Derdejaars AI aan de VU Amsterdam.</p>
+        <div class="actions">
+          <a class="btn" href="projecten.html">Bekijk de projecten</a>
+          <a class="btn btn--line" href="cv.html">Lees mijn cv</a>
+        </div>
+      </div>
+      <figure class="cloud">
+        <div class="cloud-stage ticks" data-cloud>
+          <img src="img/detection-example.jpg" alt="YOLO11m tekent vakjes om spelers op een foto van Duitsland tegen Spanje, WK vrouwen 2019" width="1600" height="1200">
+          <canvas aria-hidden="true"></canvas>
+          <div class="callout-pt" data-callout aria-hidden="true"><span>persoon, zekerheid</span><span class="num">0,92</span></div>
+        </div>
+        <figcaption>
+          <span><span class="dot" aria-hidden="true"></span>De 24 personen die YOLO11m vond op een vrije wedstrijdfoto, getekend als punten. Foto: <a href="https://commons.wikimedia.org/wiki/File:Germany_vs_Spain_women_world_cup_2019.jpg" target="_blank" rel="noopener">Liondartois</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</span>
+          <button class="pause" type="button" data-cloud-pause aria-pressed="false">Pauzeer</button>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section>
-    <div class="section-label">Projecten</div>
-    <h2 class="section-title">Drie projecten, elk met een eerlijke meting</h2>
-    <div class="proj-grid">
-      <a class="proj-card" href="weekmenu.html">
-        <span class="tag">LLM · retrieval · Next.js</span>
-        <h3>Weekmenu — receptadvies waar code de harde eisen bewaakt</h3>
-        <p>Goedkoopste AH-boodschappen met hele verpakkingen, plus een LLM-adviseur. Het model leest de vraag; code controleert, zoekt en filtert.</p>
-        <p class="kpi">0 van 164 <small>getoonde recepten braken een harde eis (eindset 4)</small></p>
-        <span class="meta">case study →</span>
-      </a>
-      <a class="proj-card" href="football.html">
-        <span class="tag">Computer vision · evaluatie · Python</span>
-        <h3>Football player detection — hoe betrouwbaar is een detectiescore?</h3>
-        <p>YOLO11n en YOLO11m eerlijk getoetst op 580 wedstrijdbeelden, met eigen AP-code die gecontroleerd is tegen pycocotools.</p>
-        <p class="kpi">0,922 <small>AP@0.5 voor YOLO11m · 0,886 voor YOLO11n</small></p>
-        <span class="meta">case study →</span>
-      </a>
-      <a class="proj-card" href="tender.html">
-        <span class="tag">LLM-pipeline · evaluatie · VU-casus</span>
-        <h3>Tender Intelligence — aanbestedingen screenen met bewijs</h3>
-        <p>Een LLM beoordeelt Europese aanbestedingen voor Wilo, elk citaat wordt letterlijk gecontroleerd, en een mens beslist.</p>
-        <p class="kpi">6 van 6 <small>bewijscitaten letterlijk teruggevonden in de bron</small></p>
-        <span class="meta">case study →</span>
-      </a>
+  <section class="section" id="projecten">
+    <div class="container">
+      <div class="head">
+        <h2>Drie projecten, elk met een eerlijke meting</h2>
+      </div>
+      <ul class="work">
+        <li>
+          <div>
+            <h3><a href="weekmenu.html">Weekmenu</a></h3>
+            <p>Receptadvies waar code de harde eisen bewaakt. Goedkoopste AH-boodschappen met hele verpakkingen, plus een LLM-adviseur. Het model leest de vraag; code controleert, zoekt en filtert.</p>
+            <p class="stack">LLM, retrieval, Next.js</p>
+          </div>
+          <div class="measure ticks"><span class="num">0 / 164</span><small>getoonde recepten braken een harde eis (eindset 4)</small></div>
+          <div class="links"><a href="weekmenu.html">Lees de case study</a></div>
+        </li>
+        <li>
+          <div>
+            <h3><a href="football.html">Football player detection</a></h3>
+            <p>Hoe betrouwbaar is een detectiescore? YOLO11n en YOLO11m eerlijk getoetst op 580 wedstrijdbeelden, met eigen AP-code die gecontroleerd is tegen pycocotools.</p>
+            <p class="stack">Computer vision, evaluatie, Python</p>
+          </div>
+          <div class="measure ticks"><span class="num">0,922</span><small>AP@0.5 voor YOLO11m, tegen 0,886 voor YOLO11n</small></div>
+          <div class="links"><a href="football.html">Lees de case study</a></div>
+        </li>
+        <li>
+          <div>
+            <h3><a href="tender.html">Tender Intelligence</a></h3>
+            <p>Aanbestedingen screenen met bewijs. Een LLM beoordeelt Europese aanbestedingen voor Wilo, elk citaat wordt letterlijk gecontroleerd, en een mens beslist.</p>
+            <p class="stack">LLM-pipeline, evaluatie, VU-casus</p>
+          </div>
+          <div class="measure ticks"><span class="num">6 / 6</span><small>bewijscitaten letterlijk teruggevonden in de bron</small></div>
+          <div class="links"><a href="tender.html">Lees de case study</a></div>
+        </li>
+      </ul>
     </div>
   </section>
 
-</div>
-
-<footer>
-  <div class="wrap">
-    <p>Yoël Haddis</p>
-    <div class="links">
-      <a href="mailto:yoelhaddis@gmail.com">E-mail</a>
-      <a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a>
+  <section class="section band">
+    <div class="container about">
+      <div class="head">
+        <h2>Studie, werk en wat ik zoek</h2>
+      </div>
+      <dl>
+        <dt>Studie</dt>
+        <dd>BSc Artificial Intelligence, VU Amsterdam<small>2024 tot 2027, met de minor Managing Digital Innovation</small></dd>
+        <dt>Nu</dt>
+        <dd>Recruiter bij Reclyne, sinds oktober 2026<small>Kandidaten vinden en benaderen via LinkedIn, naast mijn studie.</small></dd>
+        <dt>Ik zoek</dt>
+        <dd>Een parttime AI/ML-stage of werkstudentbaan<small>2 tot 3 dagen per week, regio Amsterdam</small></dd>
+      </dl>
     </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact">
+      <div>
+        <p>Een stageplek, of een vraag over een project? Mail me.</p>
+        <a class="mail" href="mailto:yoelhaddis@gmail.com">yoelhaddis@gmail.com</a>
+      </div>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="cv-yoel-haddis.pdf" target="_blank" rel="noopener">CV als pdf</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p>Yoël Haddis, Den Haag en Amsterdam</p>
+    <ul>
+      <li><a href="mailto:yoelhaddis@gmail.com">E-mail</a></li>
+      <li><a href="https://www.linkedin.com/in/yoel-haddis-40bb9236a" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/yoelhaddis-rgb" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
   </div>
 </footer>
 
+<script src="img/cloud-data.js"></script>
+<script src="img/cloud.js"></script>
 </body>
 </html>
